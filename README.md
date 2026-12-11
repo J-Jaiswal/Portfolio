@@ -35,11 +35,11 @@ Full separate pages with real browser paths:
 | Route | Section Name | Description |
 |---|---|---|
 | `/` | System Menu | Root launcher view (Title Screen on first visit, then Main Menu with embers backdrop). Mobile: content aligns below the backdrop strip with `min-h-dvh` to prevent 100vh overflow. |
-| `/about` | About Me | Profile photo frame, bio paragraph, stat metrics, availability notice, **FIND ME ONLINE** social cards (GitHub, LinkedIn, itch.io), "HOW I WORK" principle cards, and recommendations. |
-| `/toolkit` | Toolkit | Technical stack, engine capabilities, and game filter (Buddy, DeathFire, Pursuit). |
+| `/about` | About Me | Profile frame (photo or monogram fallback with the name in the footer), brief, "HOW I WORK" (one question per game), "HOW I LEARN", and **FIND ME ONLINE** text links. |
+| `/toolkit` | Toolkit | Grouped skill chips with a shared detail panel showing usage and case-study links. |
 | `/games` | My Games | Centered looping carousel, video previews, 44px chevron buttons, and project dots. |
 | `/games/:id` | Case Study | Extended view: media block, overview, platform chips, action buttons, tech stack, and footer navigation. |
-| `/journey` | Journey | Career timeline with **type filter** (ALL / FULL-TIME / INTERN / EDUCATION) and TypeTag chips beside each role. |
+| `/journey` | Journey | Career timeline with a `TypeTag` chip beside each role. |
 | `/contact` | Say Hello | Direct email contact (EMAIL ME + COPY EMAIL buttons), availability notice, and a link to profiles on /about. |
 | `/resume` | Resume | Document-only view rendered via `pdfjs-dist` on canvas with devicePixelRatio sharpness. |
 
@@ -120,10 +120,10 @@ All copy lives strictly inside `src/data/`. Pages do not hard-code content:
 | Section | Data File | What to Edit |
 |---|---|---|
 | **Global Positioning** | `src/data/about.js` | `POSITIONING` constant |
-| **Availability Notice** | `src/data/about.js` | `AVAILABILITY` constant |
-| **About Me** | `src/data/about.js` | Bio paragraph, stat metrics, `howIWork`, `recommendations` |
+| **Availability Notice** | `src/data/about.js` | `AVAILABILITY` constant (used by the Contact page) |
+| **About Me** | `src/data/about.js` | `PROFILE`, `BIO`, `howIWork` (intro, items, closing), `HOW_I_LEARN`, `recommendations` |
 | **Social Links** | `src/data/links.js` | `github`, `githubHandle`, `linkedin`, `linkedinHandle`, `itchio`, `itchioHandle` — now shown on the **About** page under "FIND ME ONLINE". |
-| **Toolkit** | `src/data/skills.js` | Skill groups, proficiency tiers, used-in game associations |
+| **Toolkit** | `src/data/skills.js` | `SKILL_GROUPS` array with skill descriptions and `usedIn` project IDs (`buddy`, `deathfire`, `pursuit`) |
 | **My Games** | `src/data/projects.js` | Titles, media, links, platform chips |
 | **Journey** | `src/data/experience.js` | Timeline entries — each requires a **`type`** field (see below) |
 | **Contact** | _(no data file)_ | Email is split in-code for safety; availability from `about.js` |
@@ -141,7 +141,7 @@ Each entry in `src/data/experience.js` now has a required `type` field:
 }
 ```
 
-This drives the `TypeTag` chip (FULL-TIME / INTERN / EDUCATION) and the filter row on the Journey page. Only filter buttons for types that exist in the data are shown.
+This drives the `TypeTag` chip (FULL-TIME / INTERN / EDUCATION) beside each role on the Journey page.
 
 ### Social Links on About (not Contact)
 
@@ -153,10 +153,9 @@ GitHub, LinkedIn, and itch.io now appear on the **About** page under "FIND ME ON
 
 | File | Description |
 |---|---|
-| `src/data/about.js` | `howIWork`: Replace TODO placeholders (section hidden until real content provided) |
 | `src/data/about.js` | `recommendations`: Add `{ quote, name, role }` objects (section hidden while empty) |
-| `src/data/skills.js` | Fill skill descriptions, proficiency tiers, and used-in game associations |
-| `public/media/profile.jpg` | Profile portrait for About Me (monogram fallback shown if missing) |
+| `src/data/skills.js` | Fill skill descriptions and used-in game associations |
+| `public/media/profile-image.jpeg` | Profile portrait for About Me (monogram fallback shown if missing) |
 | `public/audio/move.mp3` | Hover/focus sound effect |
 | `public/audio/select.mp3` | Click sound effect |
 | `public/audio/nav.mp3` | Page navigation sound effect |

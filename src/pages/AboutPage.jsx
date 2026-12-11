@@ -4,66 +4,61 @@
  * 01 ABOUT ME (/about)
  *
  * Layout:
- *   - 12-column grid.
- *   - Left (4 columns): 1px-bordered photo frame with corner notch and monogram fallback, anchored on desktop.
- *   - Right (8 columns): Bio paragraph, 3 stat boxes with mono labels, availability tag,
- *     "FIND ME ONLINE" social link cards, "HOW I WORK" principle cards, and "WHAT PEOPLE SAY".
+ *   - Two columns on md+: fixed 256px profile frame on the left, content on the right.
+ *   - Left: 1px-bordered photo frame with corner notch, name in footer, and monogram fallback.
+ *   - Right: Brief paragraph, HOW I WORK, HOW I LEARN, conditional RECOMMENDATIONS, and FIND ME ONLINE.
  *   - Reads all content from src/data/about.js and src/data/links.js.
  *
  * NOTE: Zero occurrences of the forbidden word across this file.
  */
 
 import { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import PageLayout from '../layout/PageLayout';
-import { aboutData, POSITIONING, AVAILABILITY, howIWork, recommendations } from '../data/about';
+import {
+  PROFILE,
+  BIO,
+  POSITIONING,
+  howIWork,
+  HOW_I_LEARN,
+  recommendations,
+} from '../data/about';
 import links from '../data/links';
 import { isPlaceholder } from '../utils/placeholders';
 import Icon from '../components/Icon';
-import { stagger, item, itemReduced } from '../lib/motion';
+
+function SectionLabel({ id, children }) {
+  return (
+    <h2 id={id} className="label-mono flex items-center gap-2 mb-3">
+      <span className="w-1.5 h-1.5 bg-accent shrink-0" aria-hidden="true" />
+      <span>{children}</span>
+    </h2>
+  );
+}
 
 export default function AboutPage() {
   const [imgError, setImgError] = useState(false);
-  const shouldReduce = useReducedMotion();
 
-  // Filter out any TODO items in How I Work
-  const activeHowIWork = (howIWork || []).filter(
-    (step, idx) =>
-      !isPlaceholder(step.title, 'about.js', `howIWork[${idx}].title`) &&
-      !isPlaceholder(step.text, 'about.js', `howIWork[${idx}].text`)
-  );
-
-  // Filter out any empty/TODO recommendations
   const activeRecommendations = (recommendations || []).filter(
     (rec, idx) =>
       !isPlaceholder(rec.quote, 'about.js', `recommendations[${idx}].quote`) &&
       !isPlaceholder(rec.name, 'about.js', `recommendations[${idx}].name`)
   );
 
-  const resolvedItem = shouldReduce ? itemReduced : item;
-
-  /* Social links config */
   const socialLinks = [
     {
       name: 'GitHub',
-      icon: 'github',
       href: links.github,
       handle: links.githubHandle,
-      label: 'GitHub, opens in a new tab',
     },
     {
       name: 'LinkedIn',
-      icon: 'linkedin',
       href: links.linkedin,
       handle: links.linkedinHandle,
-      label: 'LinkedIn, opens in a new tab',
     },
     {
       name: 'itch.io',
-      icon: 'itchio',
       href: links.itchio,
       handle: links.itchioHandle,
-      label: 'itch.io, opens in a new tab',
     },
   ];
 
@@ -72,179 +67,107 @@ export default function AboutPage() {
       label="01 / ABOUT"
       title="About Me"
       description={POSITIONING}
+      compactHeader
     >
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-[256px_minmax(0,1fr)] gap-6 md:gap-10 items-start">
 
-        {/* ── Left Column (4 Cols): Photo Frame (Anchored on Desktop) ─────── */}
-        <div className="md:col-span-4 lg:col-span-4 md:sticky md:top-24 flex flex-col gap-6">
-
-          {/* Sharp 1px-bordered photo frame with corner notch */}
+        {/* ── Left Column: Profile Frame ────────────────────────────────── */}
+        <div className="w-full max-w-[256px] md:w-[256px] md:sticky md:top-20 md:self-start">
           <div className="card p-2 corner-notch bg-surface border border-border">
-            <div className="w-full aspect-[4/5] bg-bg border border-border overflow-hidden relative flex items-center justify-center">
+            <div
+              className={[
+                'w-full bg-bg border border-border overflow-hidden relative flex items-center justify-center',
+                !imgError ? 'aspect-[4/5]' : 'h-[190px]',
+              ].join(' ')}
+            >
               {!imgError ? (
                 <img
-                  src="/media/profile.jpg"
-                  alt="Jayesh Jaiswal"
+                  src="/media/profile-image.jpeg"
+                  alt={PROFILE.name}
                   className="w-full h-full object-cover"
                   loading="lazy"
                   onError={() => setImgError(true)}
                 />
               ) : (
-                /* Clean Monogram Fallback */
-                <div className="w-full h-full flex flex-col items-center justify-center bg-surface-raised p-6 text-center select-none">
-                  <div className="w-16 h-16 border border-accent bg-accent-dim flex items-center justify-center font-heading text-2xl font-bold text-accent mb-3">
-                    JJ
+                <div className="w-full h-full flex flex-col items-center justify-center bg-surface-raised p-4 text-center select-none">
+                  <div
+                    aria-hidden="true"
+                    className="w-16 h-16 border border-accent bg-accent-dim flex items-center justify-center font-heading text-2xl font-bold text-accent mb-3"
+                  >
+                    {PROFILE.initials}
                   </div>
-                  <span className="font-heading text-lg text-text font-bold uppercase tracking-wider">
-                    Jayesh Jaiswal
-                  </span>
-                  <span className="font-mono text-xs text-text-muted mt-1 uppercase tracking-widest">
-                    Indie Developer
+                  <span className="font-mono text-[0.7rem] text-text-muted uppercase tracking-wider text-center leading-snug">
+                    {PROFILE.role}
                   </span>
                 </div>
               )}
             </div>
 
-            {/* Bottom frame caption */}
-            <div className="px-2 pt-2.5 pb-1 flex items-center justify-between text-text-muted font-mono text-[0.7rem] uppercase tracking-wider">
-              <span>PHOTO / 01</span>
-              <span className="text-accent">VERIFIED</span>
+            <div className="px-2 pt-2.5 pb-1 flex items-center text-accent font-mono text-[0.7rem] uppercase tracking-wider">
+              <span>{PROFILE.name}</span>
             </div>
           </div>
         </div>
 
-        {/* ── Right Column (8 Cols): Bio, Stats, Availability, Social, How I Work ── */}
-        <div className="md:col-span-8 flex flex-col gap-6">
+        {/* ── Right Column: Narrative & Links ───────────────────────────── */}
+        <div className="flex flex-col min-w-0">
 
-          {/* Bio Box */}
-          <section aria-labelledby="about-bio" className="card p-6 sm:p-8 border border-border">
-            <h2 id="about-bio" className="label-mono mb-3 text-xs">
-              DEVELOPER BRIEF
-            </h2>
-            <p className="font-body text-text text-base sm:text-lg leading-relaxed">
-              {aboutData.bio}
+          {/* Brief */}
+          <p className="font-body text-[17px] leading-relaxed text-text max-w-[72ch] mb-8">
+            {BIO}
+          </p>
+
+          {/* HOW I WORK */}
+          <section aria-labelledby="how-i-work-heading">
+            <SectionLabel id="how-i-work-heading">HOW I WORK</SectionLabel>
+
+            <p className="font-body text-[15px] leading-relaxed text-text-muted mb-3">
+              {howIWork.intro}
+            </p>
+
+            <ul>
+              {howIWork.items.map((entry) => (
+                <li
+                  key={entry.id}
+                  className="flex items-baseline gap-4 py-3 border-t border-border last:border-b"
+                >
+                  <span className="font-mono text-xs uppercase tracking-wider text-accent w-24 shrink-0">
+                    {entry.tag}
+                  </span>
+                  <span className="font-body text-base leading-relaxed text-text min-w-0">
+                    {entry.text}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <p className="font-body text-base leading-relaxed text-text mt-4 mb-8">
+              {howIWork.closing}
             </p>
           </section>
 
-          {/* Three Stat Boxes */}
-          <motion.section
-            aria-label="Key metrics"
-            className="grid grid-cols-1 sm:grid-cols-3 gap-4"
-            variants={stagger}
-            initial="hidden"
-            animate="visible"
-          >
-            {aboutData.stats.map((stat) => (
-              <motion.div
-                key={stat.label}
-                variants={resolvedItem}
-                className="card p-4 sm:p-5 border border-border flex flex-col justify-between hover:border-accent transition-colors"
+          {/* HOW I LEARN */}
+          <section aria-labelledby="how-i-learn-heading" className="mb-8">
+            <SectionLabel id="how-i-learn-heading">HOW I LEARN</SectionLabel>
+
+            {HOW_I_LEARN.map((paragraph, idx) => (
+              <p
+                key={idx}
+                className={[
+                  'font-body leading-relaxed max-w-[72ch]',
+                  idx === 0 ? 'text-base text-text mb-3' : 'text-[15px] text-text-muted',
+                ].join(' ')}
               >
-                <span className="font-mono text-[0.7rem] uppercase tracking-wider text-text-muted mb-2">
-                  {stat.label}
-                </span>
-                <span className="font-heading text-xl sm:text-2xl font-bold uppercase tracking-wider text-text">
-                  {stat.value}
-                </span>
-              </motion.div>
-            ))}
-          </motion.section>
-
-          {/* Availability Status Tag */}
-          <div className="card p-4 border border-border flex flex-col gap-2 bg-surface-raised">
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-2.5">
-                <span className="w-2.5 h-2.5 bg-accent inline-block shrink-0" aria-hidden="true" />
-                <span className="font-mono text-xs sm:text-sm uppercase tracking-wider text-text font-semibold">
-                  {aboutData.statusTag}
-                </span>
-              </div>
-              <span className="tag border-accent/40 text-accent font-semibold hidden sm:inline-flex">
-                AVAILABLE
-              </span>
-            </div>
-            {AVAILABILITY && (
-              <p className="font-mono text-xs text-text-muted pl-5">
-                {AVAILABILITY}
+                {paragraph}
               </p>
-            )}
-          </div>
-
-          {/* ── FIND ME ONLINE ────────────────────────────────────────────── */}
-          <section aria-labelledby="social-heading" className="flex flex-col gap-3">
-            <h2 id="social-heading" className="label-mono text-xs">
-              FIND ME ONLINE
-            </h2>
-            <motion.div
-              className="grid grid-cols-1 sm:grid-cols-3 gap-3"
-              variants={stagger}
-              initial="hidden"
-              animate="visible"
-            >
-              {socialLinks.map((s) => (
-                <motion.a
-                  key={s.name}
-                  variants={resolvedItem}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="group card p-4 border border-border hover:border-accent transition-colors flex flex-col gap-2 min-h-[44px] justify-between"
-                >
-                  <div className="flex items-center justify-between">
-                    <Icon name={s.icon} size={18} className="text-accent" />
-                    <Icon
-                      name="arrow-up-right"
-                      size={14}
-                      className="text-text-muted group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-                    />
-                  </div>
-                  <div className="flex flex-col gap-0.5">
-                    <span className="font-mono text-xs uppercase tracking-widest text-text-muted">
-                      {s.name}
-                    </span>
-                    <span className="font-mono text-[0.7rem] text-text-muted truncate">
-                      {s.handle}
-                    </span>
-                  </div>
-                </motion.a>
-              ))}
-            </motion.div>
+            ))}
           </section>
 
-          {/* ── How I Work (hidden while items are TODO) ──────────────────── */}
-          {activeHowIWork.length > 0 && (
-            <section aria-labelledby="how-i-work-heading" className="flex flex-col gap-3">
-              <h2 id="how-i-work-heading" className="label-mono text-xs">
-                HOW I WORK
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {activeHowIWork.map((step, idx) => (
-                  <div
-                    key={step.title}
-                    className="card p-4 sm:p-5 border border-border flex flex-col gap-2 hover:border-accent transition-colors"
-                  >
-                    <span className="font-mono text-accent text-xs font-bold">
-                      0{idx + 1} //
-                    </span>
-                    <h3 className="font-heading text-base sm:text-lg font-bold uppercase tracking-wider text-text">
-                      {step.title}
-                    </h3>
-                    <p className="font-body text-sm sm:text-base text-text-muted leading-relaxed">
-                      {step.text}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* ── What People Say / Recommendations (hidden while empty) ──── */}
+          {/* RECOMMENDATIONS (hidden while empty) */}
           {activeRecommendations.length > 0 && (
-            <section aria-labelledby="recommendations-heading" className="flex flex-col gap-3">
-              <h2 id="recommendations-heading" className="label-mono text-xs">
-                WHAT PEOPLE SAY
-              </h2>
+            <section aria-labelledby="recommendations-heading" className="mb-8">
+              <SectionLabel id="recommendations-heading">RECOMMENDATIONS</SectionLabel>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {activeRecommendations.map((rec, idx) => (
                   <div
@@ -269,6 +192,32 @@ export default function AboutPage() {
               </div>
             </section>
           )}
+
+          {/* FIND ME ONLINE */}
+          <section aria-labelledby="social-heading">
+            <SectionLabel id="social-heading">FIND ME ONLINE</SectionLabel>
+
+            <div className="flex flex-wrap items-center gap-[18px]">
+              {socialLinks.map((s) => (
+                <a
+                  key={s.name}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${s.name}: ${s.handle}`}
+                  title={`${s.name}: ${s.handle}`}
+                  className="group inline-flex items-center gap-1.5 font-mono uppercase text-[12.5px] tracking-wider text-text border-b border-border pb-0.5 transition-colors hover:text-accent hover:border-accent focus-visible:text-accent focus-visible:border-accent"
+                >
+                  <span>{s.name}</span>
+                  <Icon
+                    name="arrow-up-right"
+                    size={12}
+                    className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </a>
+              ))}
+            </div>
+          </section>
 
         </div>
       </div>

@@ -44,6 +44,7 @@ export default function PageLayout({
   label,
   title,
   description,
+  compactHeader = false,
   children,
 }) {
   const navigate = useNavigate();
@@ -219,7 +220,12 @@ export default function PageLayout({
         className="flex-1 content-container py-8 sm:py-12 outline-none"
             >
         {/* ── Page Header ──────────────────────────────────────────────── */}
-        <header className="mb-8 sm:mb-12 border-b border-border pb-6 sm:pb-8">
+        <header
+          className={[
+            'border-b border-border',
+            compactHeader ? 'mb-6 sm:mb-7 pb-5 sm:pb-6' : 'mb-8 sm:mb-12 pb-6 sm:pb-8',
+          ].join(' ')}
+        >
           {label && (
             <div className="label-mono mb-2 flex items-center gap-2">
               <span className="w-1.5 h-1.5 bg-accent" aria-hidden="true" />

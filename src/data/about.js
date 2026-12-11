@@ -10,36 +10,49 @@
 /** Global positioning statement across title screen, menu, page header, and SEO tags */
 export const POSITIONING = 'Unity gameplay programmer focused on enemy AI and AI-integrated systems';
 
-/** Current availability status line */
+/** Current availability status line (used on /contact) */
 export const AVAILABILITY = 'Open to relocation across India · Available for immediate joining';
 
-export const aboutData = {
-  bio: "I'm a Unity developer and recent IIT Roorkee graduate focused on gameplay programming, enemy AI, and AI-integrated systems. I build playable projects with FSM-based AI, event-driven architecture, LLM integration, and real-time voice pipelines.",
-  stats: [
-    { label: 'PORTFOLIO TRACK', value: '3 Shipped Projects' },
-    { label: 'PRIMARY STACK', value: 'Unity + Node.js' },
-    { label: 'ALMA MATER', value: 'IIT Roorkee' },
-  ],
-  statusTag: 'OPEN TO UNITY AND AI ROLES',
+/** Profile frame identity details */
+export const PROFILE = {
+  name: 'Jayesh Jaiswal',
+  initials: 'JJ',
+  role: 'Unity Gameplay Programmer',
 };
 
+/** Brief intro paragraph */
+export const BIO =
+  'I build gameplay systems and the AI behind them: enemy behavior, LLM and voice pipelines, and the architecture that keeps them easy to change. Integrated M.Tech from IIT Roorkee, 2025.';
+
 /**
- * How I Work: Up to 3 key principles / development methodology steps.
- * NOTE: Currently all items are TODO placeholders; the section is hidden on the live page until populated.
+ * How I Work: Question-driven game prototypes.
  */
-export const howIWork = [
-  {
-    title: 'TODO: Step 1 (e.g. Rapid Prototyping)',
-    text: 'TODO: Outline step 1 approach to mechanics, game feel, and fast iteration.',
-  },
-  {
-    title: 'TODO: Step 2 (e.g. Systems & AI Integration)',
-    text: 'TODO: Outline step 2 approach to clean component architecture, state machines, and AI service pipelines.',
-  },
-  {
-    title: 'TODO: Step 3 (e.g. Polish & Shipped Builds)',
-    text: 'TODO: Outline step 3 approach to performance tuning, audio feedback, game feel, and deployment.',
-  },
+export const howIWork = {
+  intro: 'I start with a question, not a genre, then try the unconventional route and see what happens.',
+  items: [
+    {
+      id: 'pursuit',
+      tag: 'Pursuit',
+      text: "What if a chase game had a commentator that reacts to what's happening?",
+    },
+    {
+      id: 'deathfire',
+      tag: 'DeathFire',
+      text: 'What if a 2D game lived in a 3D world with real depth, and a shooter had to feel right from a stationary camera?',
+    },
+    {
+      id: 'buddy',
+      tag: 'Buddy',
+      text: 'What if a fictional character was alive in the game and responded to you in real time?',
+    },
+  ],
+  closing: 'Each one started as a question I wanted answered, and ended as something you can play.',
+};
+
+/** How I Learn: Practical learning approach paragraphs */
+export const HOW_I_LEARN = [
+  "I learn by building, and I keep it practical. When a project needs a skill I don't have yet, I pick it up and put it to work, like Blender for Buddy's six blendshapes or a streaming speech, LLM, and voice pipeline.",
+  'I take feedback well and keep improving how I build, so what I learn ends up in the product.',
 ];
 
 /**
@@ -47,5 +60,3 @@ export const howIWork = [
  * Empty by default. Rendered only when populated with non-placeholder entries.
  */
 export const recommendations = [];
-
-export default aboutData;
