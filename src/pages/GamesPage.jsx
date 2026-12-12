@@ -247,7 +247,7 @@ export default function GamesPage() {
     <PageLayout
       label="03 / GAMES"
       title="MY GAMES"
-      description="Shipped titles, gameplay prototypes, and real-time voice pipeline integrations."
+      description="Games and prototypes built around reactive play and tight game feel."
     >
       <div className="relative flex flex-col items-center select-none w-full">
 

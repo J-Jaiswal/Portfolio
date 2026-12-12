@@ -21,7 +21,7 @@
 
 const SOUND_FILES = {
   move:   '/audio/move.mp3',
-  select: '/audio/select.mp3',
+  // select: '/audio/select.mp3', // temporarily disabled
   nav:    '/audio/nav.mp3',
 };
 
@@ -96,8 +96,9 @@ export function subscribe(fn) {
 }
 
 export function play(name) {
-  if (muted)        return;
-  if (!unlocked)    return;
+  if (name === 'select') return;
+  if (muted)             return;
+  if (!unlocked)         return;
   if (typeof document !== 'undefined' && document.hidden) return;
 
   /* Throttle move sound */

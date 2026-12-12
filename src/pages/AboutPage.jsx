@@ -22,9 +22,8 @@ import {
   HOW_I_LEARN,
   recommendations,
 } from '../data/about';
-import links from '../data/links';
 import { isPlaceholder } from '../utils/placeholders';
-import Icon from '../components/Icon';
+import ProfileLinks from '../components/ProfileLinks';
 
 function SectionLabel({ id, children }) {
   return (
@@ -43,24 +42,6 @@ export default function AboutPage() {
       !isPlaceholder(rec.quote, 'about.js', `recommendations[${idx}].quote`) &&
       !isPlaceholder(rec.name, 'about.js', `recommendations[${idx}].name`)
   );
-
-  const socialLinks = [
-    {
-      name: 'GitHub',
-      href: links.github,
-      handle: links.githubHandle,
-    },
-    {
-      name: 'LinkedIn',
-      href: links.linkedin,
-      handle: links.linkedinHandle,
-    },
-    {
-      name: 'itch.io',
-      href: links.itchio,
-      handle: links.itchioHandle,
-    },
-  ];
 
   return (
     <PageLayout
@@ -196,27 +177,7 @@ export default function AboutPage() {
           {/* FIND ME ONLINE */}
           <section aria-labelledby="social-heading">
             <SectionLabel id="social-heading">FIND ME ONLINE</SectionLabel>
-
-            <div className="flex flex-wrap items-center gap-[18px]">
-              {socialLinks.map((s) => (
-                <a
-                  key={s.name}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${s.name}: ${s.handle}`}
-                  title={`${s.name}: ${s.handle}`}
-                  className="group inline-flex items-center gap-1.5 font-mono uppercase text-[12.5px] tracking-wider text-text border-b border-border pb-0.5 transition-colors hover:text-accent hover:border-accent focus-visible:text-accent focus-visible:border-accent"
-                >
-                  <span>{s.name}</span>
-                  <Icon
-                    name="arrow-up-right"
-                    size={12}
-                    className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </a>
-              ))}
-            </div>
+            <ProfileLinks />
           </section>
 
         </div>

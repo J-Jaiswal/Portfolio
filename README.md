@@ -1,4 +1,4 @@
-# Jayesh Jaiswal | Unity gameplay programmer focused on enemy AI and AI-integrated systems — Portfolio
+# Jayesh Jaiswal | Game developer building games that react, adapt, and feel alive — Portfolio
 
 A dark, sharp, organized **game-UI portfolio** engineered for a Unity gameplay programmer and AI systems engineer.
 Features a crisp 12-column grid, real-path routing via `react-router-dom`, tactile game-UI components, and full accessibility.
@@ -40,7 +40,7 @@ Full separate pages with real browser paths:
 | `/games` | My Games | Centered looping carousel, video previews, 44px chevron buttons, and project dots. |
 | `/games/:id` | Case Study | Extended view: media block, overview, platform chips, action buttons, tech stack, and footer navigation. |
 | `/journey` | Journey | Career timeline with a `TypeTag` chip beside each role. |
-| `/contact` | Say Hello | Direct email contact (EMAIL ME + COPY EMAIL buttons), availability notice, and a link to profiles on /about. |
+| `/contact` | Say Hello | Direct email contact (EMAIL ME + COPY EMAIL buttons), availability notice, and **FIND ME ONLINE** links (GitHub, LinkedIn, itch.io, WhatsApp). |
 | `/resume` | Resume | Document-only view rendered via `pdfjs-dist` on canvas with devicePixelRatio sharpness. |
 
 Legacy route `/games/space-go` automatically redirects to `/games?game=pursuit`. Unknown paths redirect to `/`.
@@ -122,7 +122,7 @@ All copy lives strictly inside `src/data/`. Pages do not hard-code content:
 | **Global Positioning** | `src/data/about.js` | `POSITIONING` constant |
 | **Availability Notice** | `src/data/about.js` | `AVAILABILITY` constant (used by the Contact page) |
 | **About Me** | `src/data/about.js` | `PROFILE`, `BIO`, `howIWork` (intro, items, closing), `HOW_I_LEARN`, `recommendations` |
-| **Social Links** | `src/data/links.js` | `github`, `githubHandle`, `linkedin`, `linkedinHandle`, `itchio`, `itchioHandle` — now shown on the **About** page under "FIND ME ONLINE". |
+| **Social Links** | `src/data/links.js` | `github`, `githubHandle`, `linkedin`, `linkedinHandle`, `itchio`, `itchioHandle` — shown on **About** and **Contact** under "FIND ME ONLINE". |
 | **Toolkit** | `src/data/skills.js` | `SKILL_GROUPS` array with skill descriptions and `usedIn` project IDs (`buddy`, `deathfire`, `pursuit`) |
 | **My Games** | `src/data/projects.js` | Titles, media, links, platform chips |
 | **Journey** | `src/data/experience.js` | Timeline entries — each requires a **`type`** field (see below) |
@@ -143,9 +143,9 @@ Each entry in `src/data/experience.js` now has a required `type` field:
 
 This drives the `TypeTag` chip (FULL-TIME / INTERN / EDUCATION) beside each role on the Journey page.
 
-### Social Links on About (not Contact)
+### Social Links on About & Contact
 
-GitHub, LinkedIn, and itch.io now appear on the **About** page under "FIND ME ONLINE". The Contact page links back to About for social profiles. Both pages read from `src/data/links.js` as the single source of truth.
+GitHub, LinkedIn, and itch.io appear on both the **About** and **Contact** pages under "FIND ME ONLINE" (with WhatsApp messaging also available on Contact). Both pages read from `src/data/links.js` as the single source of truth.
 
 ---
 

@@ -23,7 +23,7 @@ import { useEffect, useRef, useCallback } from 'react';
 import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import {} from 'framer-motion'; // kept for future use
 import { useAppState } from '../state/useAppState';
-import { useSound } from '../hooks/useSound';
+import { POSITIONING } from '../data/about';
 import Icon from '../components/Icon';
 
 /* ── Tab Order Definition ─────────────────────────────────────────────────── */
@@ -51,7 +51,6 @@ export default function PageLayout({
   const location = useLocation();
   const headingRef = useRef(null);
   const { soundOn, toggleSound, setSelectedMenuIndex } = useAppState();
-  const { play } = useSound();
 
   /* Determine current tab index */
   const currentTabIndex = TABS.findIndex((tab) =>
@@ -83,7 +82,7 @@ export default function PageLayout({
       document.title = `${title} | Jayesh Jaiswal`;
     }
     return () => {
-      document.title = 'Jayesh Jaiswal | Unity developer building AI-powered game experiences';
+      document.title = `Jayesh Jaiswal | ${POSITIONING}`;
     };
   }, [title]);
 
@@ -119,7 +118,6 @@ export default function PageLayout({
       // Esc: step up hierarchy
       if (e.key === 'Escape') {
         e.preventDefault();
-        play('back');
         if (location.pathname.startsWith('/games/') && location.pathname !== '/games') {
           navigate('/games');
         } else {
@@ -130,18 +128,16 @@ export default function PageLayout({
       // [: Previous tab in order
       if (e.key === '[') {
         e.preventDefault();
-        play('move');
         navigate(prevTab.path);
       }
 
       // ]: Next tab in order
       if (e.key === ']') {
         e.preventDefault();
-        play('move');
         navigate(nextTab.path);
       }
     },
-    [location.pathname, navigate, prevTab.path, nextTab.path, play]
+    [location.pathname, navigate, prevTab.path, nextTab.path]
   );
 
   useEffect(() => {
@@ -166,10 +162,7 @@ export default function PageLayout({
           {/* Left: ← MENU button */}
           <button
             type="button"
-            onClick={() => {
-              play('back');
-              navigate('/');
-            }}
+            onClick={() => navigate('/')}
             className="btn-ghost flex items-center gap-1.5 min-h-[44px] px-3 font-heading text-sm sm:text-base tracking-wider text-text-muted hover:text-accent hover:border-border"
             aria-label="Return to Main Menu"
           >
@@ -193,7 +186,6 @@ export default function PageLayout({
                   <NavLink
                     key={tab.path}
                     to={tab.path}
-                    onClick={() => play('select')}
                     className={[
                       'relative flex items-center gap-1.5 px-3 sm:px-4 min-h-[44px]',
                       'font-mono text-xs sm:text-sm tracking-wider uppercase transition-colors whitespace-nowrap',
@@ -262,10 +254,7 @@ export default function PageLayout({
           <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => {
-                play('move');
-                navigate(prevTab.path);
-              }}
+              onClick={() => navigate(prevTab.path)}
               className="btn-secondary min-h-[44px] text-xs py-1.5 px-3 font-mono"
               aria-label={`Go to previous section: ${prevTab.title}`}
             >
@@ -274,10 +263,7 @@ export default function PageLayout({
 
             <button
               type="button"
-              onClick={() => {
-                play('move');
-                navigate(nextTab.path);
-              }}
+              onClick={() => navigate(nextTab.path)}
               className="btn-secondary min-h-[44px] text-xs py-1.5 px-3 font-mono"
               aria-label={`Go to next section: ${nextTab.title}`}
             >

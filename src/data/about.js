@@ -8,7 +8,7 @@
  */
 
 /** Global positioning statement across title screen, menu, page header, and SEO tags */
-export const POSITIONING = 'Unity gameplay programmer focused on enemy AI and AI-integrated systems';
+export const POSITIONING = 'Game developer building games that react, adapt, and feel alive';
 
 /** Current availability status line (used on /contact) */
 export const AVAILABILITY = 'Open to relocation across India · Available for immediate joining';

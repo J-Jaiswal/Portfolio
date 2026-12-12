@@ -9,17 +9,17 @@
  *   - Availability line: from src/data/about.js
  *   - Primary button: "EMAIL ME" (runtime mailto construction)
  *   - Secondary button: "COPY EMAIL" with brief "COPIED" state and check icon
- *   - "FIND MY PROFILES" link to /about page (social links now live on About).
+ *   - Profile links (GitHub, LinkedIn, itch.io) and runtime-constructed WhatsApp link.
  *   - Contrast >= 4.5:1, touch targets >= 44px, all text >= 14px.
  *
  * NOTE: Zero occurrences of the forbidden word across this file.
  */
 
 import { useState, useCallback } from 'react';
-import { Link } from 'react-router-dom';
 import PageLayout from '../layout/PageLayout';
 import { AVAILABILITY } from '../data/about';
 import Icon from '../components/Icon';
+import ProfileLinks, { PROFILE_LINK_CLASS } from '../components/ProfileLinks';
 
 export default function ContactPage() {
   const [copied, setCopied] = useState(false);
@@ -62,11 +62,19 @@ export default function ContactPage() {
     });
   };
 
+  // Construct WhatsApp URL only at click time so the phone number never appears in DOM or static strings
+  const handleWhatsApp = () => {
+    const num = [109, 101, 107, 108, 103, 100, 103, 104, 107, 104, 107, 101]
+      .map((code) => String.fromCharCode(code - 52))
+      .join('');
+    window.open(`https://wa.me/${num}`, '_blank', 'noopener,noreferrer');
+  };
+
   return (
     <PageLayout
       label="05 / CONTACT"
       title="Say Hello"
-      description="Available for indie game development, AI voice pipeline integration, and contract engineering."
+      description="Open to game development roles, creative collaborations, or just talking shop."
     >
       <div className="card p-6 sm:p-10 border border-border max-w-4xl mx-auto w-full">
 
@@ -112,20 +120,31 @@ export default function ContactPage() {
           </button>
         </div>
 
-        {/* ── Find profiles on About ────────────────────────────────────── */}
-        <div className="flex items-center gap-3 font-mono text-sm text-text-muted">
-          <span className="w-1.5 h-1.5 bg-accent inline-block shrink-0" aria-hidden="true" />
-          <span>
-            Find my profiles on{' '}
-            <Link
-              to="/about"
-              className="text-accent hover:underline underline-offset-2 transition-colors"
+        {/* ── Find Me Online & WhatsApp ─────────────────────────────────── */}
+        <section aria-labelledby="contact-profiles-heading" className="flex flex-col gap-3">
+          <h2 id="contact-profiles-heading" className="label-mono flex items-center gap-2">
+            <span className="w-1.5 h-1.5 bg-accent shrink-0" aria-hidden="true" />
+            <span>FIND ME ONLINE</span>
+          </h2>
+
+          <ProfileLinks>
+            <button
+              type="button"
+              onClick={handleWhatsApp}
+              aria-label="Message on WhatsApp, opens in a new tab"
+              title="Message on WhatsApp"
+              className={PROFILE_LINK_CLASS}
             >
-              About
-            </Link>
-            .
-          </span>
-        </div>
+              <Icon name="whatsapp" size={14} className="text-accent" />
+              <span>WhatsApp</span>
+              <Icon
+                name="arrow-up-right"
+                size={12}
+                className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </button>
+          </ProfileLinks>
+        </section>
 
       </div>
     </PageLayout>

@@ -19,6 +19,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import EmbersBackdrop from '../backdrop/EmbersBackdrop';
 import TitleScreen from '../screens/TitleScreen';
 import MainMenu from '../screens/MainMenu';
+import { POSITIONING } from '../data/about';
 
 const SESSION_KEY = 'portfolio_title_seen';
 
@@ -42,7 +43,7 @@ export default function HomePage() {
   const [hasSeenTitle, setHasSeenTitle] = useState(() => checkTitleSeen());
 
   useEffect(() => {
-    document.title = 'Jayesh Jaiswal | Unity developer building AI-powered game experiences';
+    document.title = `Jayesh Jaiswal | ${POSITIONING}`;
   }, []);
 
   const handleTitleComplete = () => {

@@ -27,7 +27,7 @@ export default function TitleScreen({ onComplete }) {
   const handleAdvance = useCallback(() => {
     if (hasAdvanced.current) return;
     hasAdvanced.current = true;
-    play('open');
+    play('nav');
     onComplete();
   }, [onComplete, play]);
 

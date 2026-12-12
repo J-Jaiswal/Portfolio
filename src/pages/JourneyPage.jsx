@@ -32,7 +32,7 @@ export default function JourneyPage() {
     <PageLayout
       label="04 / JOURNEY"
       title="Journey"
-      description="Timeline of professional engineering roles, software simulations, and academic credentials."
+      description="Experience and education along the way."
       compactHeader
     >
       <div className="relative pl-6 sm:pl-8 max-w-4xl">

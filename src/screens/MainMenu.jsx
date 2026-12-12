@@ -91,10 +91,9 @@ export default function MainMenu() {
   const handleOpen = useCallback(
     (item, index) => {
       setSelectedMenuIndex(index);
-      play('open');
       navigate(item.path);
     },
-    [navigate, setSelectedMenuIndex, play]
+    [navigate, setSelectedMenuIndex]
   );
 
   /* ── Keyboard Navigation (ArrowUp/ArrowDown, W/S, Enter/Space) ────── */
@@ -151,7 +150,7 @@ export default function MainMenu() {
 
         {/* ── Identity & Availability Header ──────────────────────────── */}
         <header className="mb-8 md:mb-10">
-          <div className="label-mono mb-2">PORTFOLIO / 2026</div>
+          <div className="label-mono mb-2">PORTFOLIO</div>
 
           <h1 className="font-heading text-4xl sm:text-6xl text-text font-bold uppercase tracking-wider leading-none">
             Jayesh Jaiswal
@@ -197,7 +196,7 @@ export default function MainMenu() {
                     onMouseEnter={() => {
                       if (selectedMenuIndex !== index) {
                         setSelectedMenuIndex(index);
-                        play('select');
+                        play('move');
                       }
                     }}
                     className={[
